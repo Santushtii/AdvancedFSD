@@ -1,5 +1,16 @@
 <x-layouts.app title="Courses">
-    <h1>Courses</h1>
+    <h1 class="text-2xl font-bold mb-4">Courses</h1>
+
+    <div class="form-group">
+        <label for="course-search">Search Courses</label>
+
+        <input
+            type="search"
+            id="course-search"
+            class="search-input"
+            placeholder="Search by course name..."
+        >
+    </div>
     <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
 
     <table>
@@ -9,7 +20,7 @@
                 <th>Difficulty</th><th>Active</th><th>Actions</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="course-results">
             @forelse($courses as $course)
                 <tr>
                     <td>{{ $course->id }}</td>
@@ -29,4 +40,139 @@
             @endforelse
         </tbody>
     </table>
+
+    <script>
+        const searchInput = document.querySelector('#course-search');
+        const courseResults = document.querySelector('#course-results');
+
+        let searchTimeout;
+        let courseController = null;
+
+        // Search courses using Fetch API.
+        async function searchCourses(search) {
+
+            // Cancel the previous request if it is still running.
+            if (courseController) {
+                courseController.abort();
+            }
+
+            // Create a new AbortController.
+            courseController = new AbortController();
+
+            // Build the search URL.
+            const params = new URLSearchParams({
+                search: search
+            });
+
+            const url = `{{ route('courses.search') }}?${params.toString()}`;
+
+            try {
+                // Send the request to Laravel.
+                const response = await fetch(url, {
+                    signal: courseController.signal,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                // Check whether the response was successful.
+                if (!response.ok) {
+                    throw new Error('Failed to search courses.');
+                }
+
+                // Convert the response into JSON.
+                const courses = await response.json();
+
+                // Clear the existing table rows.
+                courseResults.innerHTML = '';
+
+                if (courses.length === 0) {
+                    courseResults.innerHTML = `
+                        <tr>
+                            <td colspan="6">No courses found.</td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                // Create a row for each returned course.
+                courses.forEach(course => {
+                    courseResults.innerHTML += buildTableRow(course);
+                });
+
+            } catch (error) {
+
+                // Ignore requests cancelled by AbortController.
+                if (error.name === 'AbortError') {
+                    return;
+                }
+
+                console.error(error);
+
+                courseResults.innerHTML = `
+                    <tr>
+                        <td colspan="6">Unable to load courses. Please try again.</td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Build a table row for each course.
+        function buildTableRow(course) {
+
+            const csrfToken = document.querySelector(
+                'meta[name="csrf-token"]'
+            )?.getAttribute('content');
+
+            return `
+                <tr>
+                    <td>${course.id}</td>
+                    <td>${escapeHtml(course.name)}</td>
+                    <td>${course.duration}</td>
+                    <td>Rs. ${Number(course.fee).toFixed(2)}</td>
+                    <td>${escapeHtml(course.difficulty)}</td>
+
+                    <td>
+                        <a href="/courses/${course.id}">View</a>
+                        <a href="/courses/${course.id}/edit">Edit</a>
+
+                        <form action="/courses/${course.id}"
+                            method="POST"
+                            class="inline-form"
+                            onsubmit="return confirm('Are you sure you want to delete this record?')">
+
+                            <input type="hidden" name="_token" value="${csrfToken}">
+                            <input type="hidden" name="_method" value="DELETE">
+
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // Escape text before inserting it into HTML.
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        // Debounce the search input.
+        searchInput.addEventListener('input', function () {
+
+            // Clear the previous timeout.
+            clearTimeout(searchTimeout);
+
+            // Wait before sending another request.
+            searchTimeout = setTimeout(() => {
+                searchCourses(this.value);
+            }, 400);
+
+        });
+    </script>
 </x-layouts.app>

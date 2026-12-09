@@ -1,4 +1,11 @@
-* { box-sizing: border-box; }
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Arial, sans-serif;
@@ -6,29 +13,106 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: #f9fafb;
+    color: #333333;
 }
 
+
+/* =====================================
+   NAVBAR
+===================================== */
+
 .navbar {
-    background: #1f2937;
-    padding: 14px 24px;
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 16px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    width: 100%;
+}
+
+.navbar-container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.navbar a {
-    color: #ffffff;
-    text-decoration: none;
-    margin-left: 20px;
-}
-
+/* Website brand */
+.navbar .navbar-brand,
 .navbar .brand {
+    color: #ffffff;
+    font-size: 20px;
     font-weight: bold;
-    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
     margin-left: 0;
 }
 
-.navbar a.active { border-bottom: 2px solid #ffffff; }
+/* Navigation links container */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 7px;
+}
+
+/* General navigation links */
+.navbar .nav-link {
+    color: #d1d5db;
+    text-decoration: none;
+    padding: 9px 12px;
+    border-radius: 5px;
+    margin-left: 0;
+    transition: 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff;
+    background-color: #374151;
+}
+
+/* Active navigation link */
+.navbar a.active {
+    border-bottom: 2px solid #ffffff;
+}
+
+/* Login button */
+.navbar .login-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-left: 0;
+    transition: 0.2s ease;
+}
+
+.navbar .login-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Logout button */
+.navbar .logout-btn {
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.navbar .logout-btn:hover {
+    background-color: #b91c1c;
+}
+
+
+/* =====================================
+   MAIN CONTENT CONTAINER
+===================================== */
 
 .container {
     flex: 1;
@@ -38,16 +122,26 @@ body {
     padding: 24px;
 }
 
+
+/* =====================================
+   FOOTER
+===================================== */
+
 .footer {
-    background: #f3f4f6;
+    background-color: #f3f4f6;
     color: #555555;
     text-align: center;
     padding: 16px;
     font-size: 14px;
 }
 
+
+/* =====================================
+   BUTTONS
+===================================== */
+
 .btn {
-    background: #2563eb;
+    background-color: #2563eb;
     color: #ffffff;
     border: 0;
     border-radius: 4px;
@@ -57,22 +151,159 @@ body {
     font-size: 14px;
 }
 
-.alert { padding: 10px 14px; margin-bottom: 16px; border-radius: 4px; }
-.alert-success { background: #e6f4ea; color: #137333; }
-table { border-collapse: collapse; width: 100%; margin-top: 16px; }
-th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; margin-bottom: 4px; }
+.btn:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* =====================================
+   ALERT MESSAGES
+===================================== */
+
+.alert {
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+.alert-success {
+    background-color: #e6f4ea;
+    color: #137333;
+}
+
+
+/* =====================================
+   TABLES
+===================================== */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 16px;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f3f4f6;
+}
+
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+}
+
 .form-group input[type="text"],
 .form-group input[type="email"],
+.form-group input[type="password"],
 .form-group input[type="date"],
 .form-group input[type="number"],
 .form-group select,
 .form-group textarea {
     width: 100%;
     max-width: 400px;
-    padding: 6px;
+    padding: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
 }
-.form-group.checkbox label { display: inline; }
-.error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
-.inline-form { display: inline; }
+
+.form-group.checkbox label {
+    display: inline;
+}
+
+.error {
+    color: #c5221f;
+    font-size: 14px;
+    margin: 4px 0 0;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* search input */
+/* Student Search Section */
+.search-group {
+    margin-bottom: 24px;
+}
+
+.search-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+/* Search Input */
+.search-input {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px 16px;
+    font-size: 15px;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* Placeholder */
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+/* When user clicks the search field */
+.search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Hover effect */
+.search-input:hover {
+    border-color: #6b7280;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .navbar-container {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .navbar-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .navbar .navbar-brand {
+        font-size: 17px;
+    }
+
+    .container {
+        padding: 6px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
