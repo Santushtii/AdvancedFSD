@@ -1,47 +1,43 @@
+<nav class="bg-gray-900 text-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
 
-<nav class="navbar">
-    <div class="navbar-container">
-
-        <!-- Website Logo / Brand Name -->
-        <a href="{{ route('courses.index') }}" class="navbar-brand">
+        <a href="{{ url('/') }}" class="text-xl font-bold">
             Training Institute
         </a>
 
-        <div class="navbar-links">
+        <div class="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
 
-            <!-- Links visible only when logged in -->
             @auth
-
-                <a href="{{ route('courses.index') }}" class="nav-link">
+                <a href="{{ route('courses.index') }}"
+                   class="rounded-md px-3 py-2 hover:bg-gray-700 {{ request()->routeIs('courses.*') ? 'bg-blue-600 text-white' : 'text-gray-200' }}">
                     Courses
                 </a>
 
-                <a href="{{ route('students.index') }}" class="nav-link">
+                <a href="{{ route('students.index') }}"
+                   class="rounded-md px-3 py-2 hover:bg-gray-700 {{ request()->routeIs('students.*') ? 'bg-blue-600 text-white' : 'text-gray-200' }}">
                     Students
                 </a>
 
-                <!-- Logout Form -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
 
-                    <button type="submit" class="logout-btn">
+                    <button type="submit"
+                            class="w-full cursor-pointer rounded-md px-3 py-2 text-left text-gray-200 hover:bg-gray-700">
                         Log Out
                     </button>
                 </form>
-
             @endauth
 
-            <!-- Links visible only when logged out -->
             @guest
-
-                <a href="{{ route('register') }}" class="nav-link">
+                <a href="{{ route('register') }}"
+                   class="rounded-md px-3 py-2 hover:bg-gray-700 {{ request()->routeIs('register') ? 'bg-blue-600 text-white' : 'text-gray-200' }}">
                     Register
                 </a>
 
-                <a href="{{ route('login') }}" class="login-btn">
+                <a href="{{ route('login') }}"
+                   class="rounded-md px-3 py-2 hover:bg-gray-700 {{ request()->routeIs('login') ? 'bg-blue-600 text-white' : 'text-gray-200' }}">
                     Login
                 </a>
-
             @endguest
 
         </div>
